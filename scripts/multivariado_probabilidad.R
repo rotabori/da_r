@@ -42,7 +42,19 @@
     # Var[X] = (6^2 - 1)/12 = 35/12
     (6^2 - 1)/12
 
-## #2.2 ## CONTINUA: ESPERA DEL BUS U(0,15)
+## #2.2 ## DISCRETA: SIMULACIÓN DEL DADO
+    # BORRAR DATOS
+    rm(list = ls())
+    # SEMILLA
+    set.seed(123456)
+    # ENTEROS 1 A 6 CON EL MISMO PESO; 1,000 OBSERVACIONES
+    datos <- data.frame(dado = sample(1:6, 1000, replace = TRUE))
+    # UNA BARRA POR VALOR
+    barplot(table(datos$dado), xlab = "Dado", ylab = "Frecuencia")
+    # PROMEDIO CERCA DE 3.5
+    summary(datos$dado)
+
+## #2.3 ## CONTINUA: ESPERA DEL BUS U(0,15)
     # LOS DOS GRÁFICOS JUNTOS
     par(mfrow = c(2, 1))
     # FDP: f(x) = 1/15
@@ -57,7 +69,7 @@
     # DESVIACIÓN ESTÁNDAR: 15/RAIZ(12)
     15/sqrt(12)
 
-## #2.3 ## SIMULACIÓN U(0,1)
+## #2.4 ## CONTINUA: SIMULACIÓN U(0,1)
     # BORRAR DATOS
     rm(list = ls())
     # SEMILLA: LOS MISMOS NÚMEROS CADA VEZ
@@ -75,7 +87,7 @@
     # MISMA SEMILLA, MISMOS NÚMEROS: UNA LÍNEA RECTA
     plot(datos$u2, datos$u1, xlab = "u2 = U(0,1)", ylab = "u1 = U(0,1)")
 
-## #2.4 ## SIMULACIÓN U(1,5)
+## #2.5 ## CONTINUA: SIMULACIÓN U(1,5)
     # BORRAR DATOS
     rm(list = ls())
     # MISMA SEMILLA
@@ -90,18 +102,6 @@
     summary(datos)
     # HISTOGRAMA
     hist(datos$u3, main = "u3 = U(1,5)", xlab = "u3")
-
-## #2.5 ## SIMULACIÓN DEL DADO
-    # BORRAR DATOS
-    rm(list = ls())
-    # SEMILLA
-    set.seed(123456)
-    # ENTEROS 1 A 6 CON EL MISMO PESO; 1,000 OBSERVACIONES
-    datos <- data.frame(dado = sample(1:6, 1000, replace = TRUE))
-    # UNA BARRA POR VALOR
-    barplot(table(datos$dado), xlab = "Dado", ylab = "Frecuencia")
-    # PROMEDIO CERCA DE 3.5
-    summary(datos$dado)
 
 #####################################################################
 ## #3 ## DISTRIBUCIÓN BERNOULLI
